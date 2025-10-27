@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Project Proposal</title>
+  </head>
+  <body>
+    <h1>Project Proposal</h1>
+    <h1>Project Title: Analyzing Airline Delay Trends Across U.S. Airports</h1>
+    <h2>
+      Lauren Lal<br />
+      l.k.lal@wustl.edu<br />
+      521701<br />
+      <br />
+      Tahlia Lamour<br />
+      l.tahlia@wustl.edu<br />
+      520012
+    </h2>
+
+    <h3>Background and Motivation</h3>
+    <p>
+      Many factors influecne people's decisions when booking flights, including cost, travel
+      time, and number of stops. This info is usually readily available when
+      booking flights. However, another concern that many people like us have and that is
+      not usually readily available is the quality of the airline, more specifically how
+      often an airline’s flights are delayed or not. That’s why for our project,
+      we want to create visualizations that allow the user to see how often
+      flights are delayed based on the airline.
+    </p>
+
+    <h3>Project Objectives</h3>
+    <p>
+      The primary questions we are trying to answer are which airlines tend to
+      have the most delays and most on time. The benefits of finding the answer
+      to these questions through our visualizations are that people could make
+      more informed decisions when booking their flights and understand the
+      chances that their flight may be delayed for their airport.
+    </p>
+
+    <h3>Data</h3>
+    <p>
+      We are using the U.S. flights dataset - 25M flights from 2022-2025 dataset
+      from Row Zero. This dataset contains 25 million flights with data on each
+      one’s date, carrier, airline, flight number, origin, destination, scheduled
+      and actual departure times, amount of time delayed, and if it was cancelled
+      or not.<br>
+      <a href="https://rowzero.io/workbook/4A472943E8AE2327F71AE05C/0?ref=flights-dataset" target="_blank">Link to dataset</a>
+    </p>
+
+    <h3>Data Processing</h3>
+    <p>
+      We do not expect to do substantial cleanup. Glancing at the dataset, we can
+      see that we will have to remove data points with null values. We will
+      implement data processing using Python.
+    </p>
+
+    <h3>Visualization Design</h3>
+    <p>
+      We plan to design our data into a dashboard of three different visuals that
+      all interact with each other to best display the delays by airlines over
+      time. In general, we hope to have some sort of airport distribution to
+      showcase the locations of the different airports, and play with how we
+      represent them, whether it be size based on number of flights, color based
+      on most prominent airline, and some sort of indication based on number of
+      delays. Below, we propose three different designs:
+    </p>
+
+    <h4>Design 1:</h4>
+    <img src="images/design1.png" width="600"/>
+    <p>
+      Design 1 incorporates a variety of different visuals that revolve around a
+      map. The map is a US map with airports noted, and a pop-up that discloses
+      the airport name, number of flights, and top airlines. When an airline is
+      selected, you can see a pie chart that shows the airline distribution at
+      that airport, and also the top airlines at that airport over time (e.g.,
+      was the top airline the same at airport X in 2022 vs 2025) based on number
+      of flights. In the bottom, we have the overall top airline across the US in
+      a bar chart. This design focuses primarily on the number of flights in each
+      location, and how that varies by airline and over time. This design focuses
+      more on total number of flights rather than delay or on-time data.
+    </p>
+
+    <h4>Design 2:</h4>
+    <img src="images/design2.png" width="600"/>
+    <p>
+      Design 2 is similarly a combination of different visuals that look more
+      specifically at the airlines across the US and over time. We have a force
+      diagram that represents each airport, with size corresponding to the number
+      of flights, and color corresponding to the largest airline at that airport.
+      You can filter based off of each year. There is a horizontal bar graph that
+      showcases the largest locations and airlines across the US, sensitive to
+      year selected. The bottom focuses on delay data, with a line chart that
+      shows how the number of delays changes by airline over time, with each
+      airline being a different colored line. Lastly, we have a large text pop-up
+      that just showcases the number of delays in a current day at a selected
+      airport (selected via clicking a bubble on the force diagram), with the
+      airline and number of delays, appealing to more real-time, critical data.
+    </p>
+
+    <h4>Design 3:</h4>
+    <img src="images/design3.png" width="600"/>
+    <p>
+      Design 3 includes the same map as design 1, with a different filtering
+      mechanism. We have a timeline to filter based on year, and then widgets to
+      filter based off of month as well. On the right, we have a bar graph that
+      showcases the number of delayed flights relative to on-time flights for
+      each airline, filtered by the year or month selected above and airport
+      selected on the map. Lastly, the bottom right has a table with shoutouts of
+      the number of delayed flights by airline overall (also filtered by year or
+      month from above) to best showcase which airlines have the most delays.
+    </p>
+
+    <h4>Final Design:</h4>
+    <img src="images/finalDesign.png" width="600"/>
+    <p>
+      Our final design is a combination of all three designs. We included a map,
+      like in designs 1 and 3, that has each airport designated by a dot on the
+      map. The color of the dot corresponds to the airline, and the potentially
+      aesthetics-permitting size of the dot corresponds to the number of flights
+      at that airport, similar to the force diagram in design 2. When you hover
+      over an airport, you can see a tooltip with the name, number of flights,
+      and top airlines. On the right-hand side, we have a bar graph that is
+      sensitive to the airport selected on the map, that showcases the number of
+      on-time versus delayed flights at that airport for each airline, like in
+      design 3. Looking below, we incorporated the graph from design 2 that
+      showcases the number of delays by airline at that particular airport over
+      time, with each airline as a different line. Altogether, we hope that these
+      visuals and their interactions together help portray which airlines have
+      the biggest presence across the country and at each airport. Further, we
+      hope that we are able to illustrate how the number of delays is sensitive
+      to the airline and location, and whether or not there is a pattern between
+      number of delays, airline, and location. Overall, hopefully the user can
+      gather which airlines and airports are best to minimize delays.
+    </p>
+
+    <h3>Must-Have Features</h3>
+    <p>
+      Our must-have features in this project are a map with the airport
+      locations, as we feel strongly that is a crucial element to showcasing each
+      airline’s data by airports. Another must-have feature is also an airline
+      comparison visual; whether it be comparing number of delays against each
+      other, or presence at an individual airport, we want a visual to illustrate
+      how airlines compare against each other, especially depending on location.
+      Our last must-have feature is having some sort of interaction between the
+      visuals. We hope that when an element is clicked on in one visual (i.e., an
+      airport location on a map), it filters the other graphs or charts to be
+      specific to that airport, which would overall increase the usability and
+      expand the horizons for conclusions to be pulled from our visualization.
+    </p>
+
+    <h3>Optional Features</h3>
+    <p>
+      Optional features in this project would be perhaps different pop-ups or
+      tooltips. While helpful, we think the main focus of the project is to have
+      different visuals that interact with each other. We also talked about
+      designing the page to mimic the style of an airport departure board, but as
+      aesthetics are not the biggest focus, that would be an optional element.
+    </p>
+
+    <h3>Project Schedule</h3>
+    <ul>
+      <li>10/24: plan project and delegate tasks</li>
+      <li>11/7: execute together for milestone 1</li>
+      <li>11/14 (as necessary): plan changes and further execute together</li>
+      <li>11/21: execute together for milestone 2</li>
+      <li>11/30 or 12/1: practice presentation</li>
+      <li>12/6: wrap up project and process book; submit</li>
+    </ul>
+  </body>
+</html>
